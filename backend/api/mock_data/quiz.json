@@ -1,0 +1,48 @@
+{
+  "is_fictional": true,
+  "verified": false,
+  "questions": [
+    {
+      "id": "quiz-1",
+      "language": "en",
+      "question": "Who chooses what personal information to share with a service?",
+      "options": [
+        "The app automatically",
+        "The survivor",
+        "The provider",
+        "Anyone nearby"
+      ],
+      "correct_answer": "The survivor",
+      "explanation": "Sharing is always your choice. Only consented fields should be shared.",
+      "link_to_service_type": "legal"
+    },
+    {
+      "id": "quiz-2",
+      "language": "en",
+      "question": "What should you do in immediate danger?",
+      "options": [
+        "Wait for the app",
+        "Use emergency contacts or local emergency number",
+        "Post online",
+        "Do nothing"
+      ],
+      "correct_answer": "Use emergency contacts or local emergency number",
+      "explanation": "For urgent danger, contact local emergency services.",
+      "link_to_service_type": "police"
+    },
+    {
+      "id": "quiz-3",
+      "language": "am",
+      "question": "የግል መረጃን ለአገልግሎት ማጋራት ማን ይወስናል?",
+      "options": [
+        "መተግበሪያው በራሱ",
+        "ተጠቃሚው/ተጎጂው",
+        "አገልግሎት ሰጪው",
+        "ማንኛውም ሰው"
+      ],
+      "correct_answer": "ተጠቃሚው/ተጎጂው",
+      "explanation": "ማጋራት ሁልጊዜ ምርጫዎ ነው።",
+      "link_to_service_type": "legal"
+    }
+  ]
+}

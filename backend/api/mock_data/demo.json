@@ -1,0 +1,83 @@
+{
+  "is_fictional": true,
+  "providers": [
+    {
+      "username": "provider_health",
+      "password": "demo-health-123",
+      "role": "provider",
+      "service_external_id": "svc-health-01"
+    },
+    {
+      "username": "provider_legal",
+      "password": "demo-legal-123",
+      "role": "provider",
+      "service_external_id": "svc-legal-01"
+    },
+    {
+      "username": "provider_counselling",
+      "password": "demo-counselling-123",
+      "role": "provider",
+      "service_external_id": "svc-counselling-01"
+    },
+    {
+      "username": "provider_shelter",
+      "password": "demo-shelter-123",
+      "role": "provider",
+      "service_external_id": "svc-shelter-01"
+    },
+    {
+      "username": "dispatcher_demo",
+      "password": "demo-dispatch-123",
+      "role": "dispatcher",
+      "service_external_id": null
+    }
+  ],
+  "referrals": [
+    {
+      "code": "DEM-001",
+      "service_external_id": "svc-health-01",
+      "status": "sent",
+      "consented_fields": {
+        "nickname": "Demo User 1",
+        "preferred_language": "am"
+      }
+    },
+    {
+      "code": "DEM-002",
+      "service_external_id": "svc-legal-01",
+      "status": "seen",
+      "consented_fields": {
+        "nickname": "Demo User 2",
+        "contact_method": "phone",
+        "phone": "+251110000099"
+      }
+    },
+    {
+      "code": "DEM-003",
+      "service_external_id": "svc-counselling-01",
+      "status": "appointment_offered",
+      "consented_fields": {
+        "nickname": "Demo User 3",
+        "preferred_time": "Morning"
+      }
+    },
+    {
+      "code": "DEM-004",
+      "service_external_id": "svc-shelter-01",
+      "status": "sent",
+      "consented_fields": {
+        "nickname": "Demo User 4",
+        "note": "Needs temporary safe place (fictional demo)"
+      }
+    },
+    {
+      "code": "DEM-005",
+      "service_external_id": "svc-health-02",
+      "status": "closed",
+      "consented_fields": {
+        "nickname": "Demo User 5",
+        "preferred_language": "en"
+      }
+    }
+  ]
+}

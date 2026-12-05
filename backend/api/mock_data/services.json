@@ -1,0 +1,218 @@
+[
+  {
+    "id": "svc-health-01",
+    "type": "health",
+    "name_en": "Blue River Health Clinic",
+    "name_am": "ሰማያዊ ወንዝ ጤና ክሊኒክ",
+    "lat": 9.0108,
+    "lng": 38.7613,
+    "phone": "+251110000001",
+    "hours": "Mon-Fri 08:00-17:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-health-02",
+    "type": "health",
+    "name_en": "Sunrise Community Clinic",
+    "name_am": "የፀሐይ መውጫ ማህበረሰብ ክሊኒክ",
+    "lat": 9.0305,
+    "lng": 38.7492,
+    "phone": "+251110000002",
+    "hours": "Daily 08:00-20:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "low-cost",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-health-03",
+    "type": "health",
+    "name_en": "Sheger Maternal Health Center",
+    "name_am": "ሸገር የእናቶች ጤና ማዕከል",
+    "lat": 9.0451,
+    "lng": 38.7638,
+    "phone": "+251110000003",
+    "hours": "Mon-Sat 08:30-16:30",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-legal-01",
+    "type": "legal",
+    "name_en": "Unity Legal Aid Desk",
+    "name_am": "አንድነት የህግ እርዳታ ዴስክ",
+    "lat": 9.0129,
+    "lng": 38.7525,
+    "phone": "+251110000004",
+    "hours": "Mon-Fri 09:00-17:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-legal-02",
+    "type": "legal",
+    "name_en": "Hope Rights Support Office",
+    "name_am": "ተስፋ የመብት ድጋፍ ቢሮ",
+    "lat": 8.9945,
+    "lng": 38.789,
+    "phone": "+251110000005",
+    "hours": "Mon-Fri 09:00-16:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-counselling-01",
+    "type": "counselling",
+    "name_en": "Safe Harbor Counseling Center",
+    "name_am": "ደህንነቱ የተጠበቀ ወደብ የምክር ማዕከል",
+    "lat": 9.0215,
+    "lng": 38.776,
+    "phone": "+251110000006",
+    "hours": "Mon-Sat 09:00-18:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-counselling-02",
+    "type": "counselling",
+    "name_en": "New Dawn Support Center",
+    "name_am": "አዲስ ንጋት የድጋፍ ማዕከል",
+    "lat": 9.005,
+    "lng": 38.8001,
+    "phone": "+251110000007",
+    "hours": "Mon-Fri 10:00-18:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "sliding-scale",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-shelter-01",
+    "type": "shelter",
+    "name_en": "Haven Safe Shelter",
+    "name_am": "ሃቨን ደህንነቱ የተጠበቀ መጠለያ",
+    "lat": 9.034,
+    "lng": 38.7845,
+    "phone": "+251110000008",
+    "hours": "24/7",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-shelter-02",
+    "type": "shelter",
+    "name_en": "Kind Heart Temporary Shelter",
+    "name_am": "ደግ ልብ ጊዜያዊ መጠለያ",
+    "lat": 8.9802,
+    "lng": 38.7577,
+    "phone": "+251110000009",
+    "hours": "24/7",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-police-01",
+    "type": "police",
+    "name_en": "Central Community Police Desk (Fictional)",
+    "name_am": "ማዕከላዊ ማህበረሰብ ፖሊስ ዴስክ (ምናባዊ)",
+    "lat": 9.0158,
+    "lng": 38.7667,
+    "phone": "+251110000010",
+    "hours": "24/7",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-health-04",
+    "type": "health",
+    "name_en": "Lakeside Health Post (Bahir Dar)",
+    "name_am": "የሐይቅ ዳርቻ ጤና ጣቢያ (ባህር ዳር)",
+    "lat": 11.5936,
+    "lng": 37.3908,
+    "phone": "+251110000011",
+    "hours": "Mon-Fri 08:00-16:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  },
+  {
+    "id": "svc-counselling-03",
+    "type": "counselling",
+    "name_en": "Compass Counseling Point (Adama)",
+    "name_am": "ኮምፓስ የምክር ነጥብ (አዳማ)",
+    "lat": 8.54,
+    "lng": 39.2689,
+    "phone": "+251110000012",
+    "hours": "Mon-Fri 09:00-17:00",
+    "languages": [
+      "en",
+      "am"
+    ],
+    "cost": "free",
+    "verified": false,
+    "is_fictional": true,
+    "source": "fictional-demo"
+  }
+]
