@@ -297,7 +297,7 @@ abstract class AppLocalizations {
   /// No description provided for @emergencyNumberPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'[EMERGENCY NUMBER]'**
+  /// **'991'**
   String get emergencyNumberPlaceholder;
 
   /// No description provided for @locationSharedNote.
@@ -504,24 +504,6 @@ abstract class AppLocalizations {
   /// **'Safety Tips'**
   String get topicSafetyTips;
 
-  /// No description provided for @takeQuiz.
-  ///
-  /// In en, this message translates to:
-  /// **'Take a Quiz'**
-  String get takeQuiz;
-
-  /// No description provided for @testKnowledge.
-  ///
-  /// In en, this message translates to:
-  /// **'Test your knowledge'**
-  String get testKnowledge;
-
-  /// No description provided for @startButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get startButton;
-
   /// No description provided for @allSetTitle.
   ///
   /// In en, this message translates to:
@@ -557,6 +539,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this and exit'**
   String get deleteThisAndExit;
+
+  /// No description provided for @helpWithMath.
+  ///
+  /// In en, this message translates to:
+  /// **'Help with math?'**
+  String get helpWithMath;
+
+  /// No description provided for @coreFeaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Core Resources & Support'**
+  String get coreFeaturesTitle;
+
+  /// No description provided for @coreFeaturesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore confidential guides, nearby care & AI help'**
+  String get coreFeaturesSubtitle;
+
+  /// No description provided for @rightsPrevention.
+  ///
+  /// In en, this message translates to:
+  /// **'Rights & prevention'**
+  String get rightsPrevention;
+
+  /// No description provided for @clinicsShelters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinics & shelters'**
+  String get clinicsShelters;
+
+  /// No description provided for @aiCompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'24/7 AI companion'**
+  String get aiCompanion;
+
+  /// No description provided for @protectionPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Protection plans'**
+  String get protectionPlans;
+
+  /// No description provided for @sosBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant 1-tap live broadcast & GPS alert'**
+  String get sosBannerSubtitle;
+
+  /// No description provided for @checkReferralStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check My Referral Status'**
+  String get checkReferralStatusTitle;
+
+  /// No description provided for @checkReferralStatusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your reference code (e.g. K7M-4XQ). Only the status is returned.'**
+  String get checkReferralStatusSubtitle;
+
+  /// No description provided for @checkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get checkButton;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status:'**
+  String get statusLabel;
+
+  /// No description provided for @changePinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Real & Duress PINs'**
+  String get changePinsTitle;
+
+  /// No description provided for @changePinsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-locks after 1 min idle · Shake to exit'**
+  String get changePinsSubtitle;
+
+  /// No description provided for @providerPortalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider Portal (Clinics & Legal)'**
+  String get providerPortalTitle;
+
+  /// No description provided for @providerPortalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View consented referrals & manage cases'**
+  String get providerPortalSubtitle;
+
+  /// No description provided for @dispatcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Dispatch Center'**
+  String get dispatcherTitle;
+
+  /// No description provided for @dispatcherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live SOS alerts, GPS maps & responder dispatch'**
+  String get dispatcherSubtitle;
+
+  /// No description provided for @deleteEverythingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Everything & Exit'**
+  String get deleteEverythingTitle;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This will wipe your encrypted vault, cached services, and custom PINs, and return to the calculator.'**
+  String get deleteConfirmBody;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
+
+  /// No description provided for @updatePinsDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Calculator PINs'**
+  String get updatePinsDialogTitle;
+
+  /// No description provided for @pinDefaultsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo defaults: Real PIN 1999 · Duress PIN 0000'**
+  String get pinDefaultsHint;
+
+  /// No description provided for @newRealPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Real PIN (digits)'**
+  String get newRealPinLabel;
+
+  /// No description provided for @newDuressPinLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New Duress PIN (digits)'**
+  String get newDuressPinLabel;
+
+  /// No description provided for @selectLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language / ቋንቋ'**
+  String get selectLanguageTitle;
+
+  /// No description provided for @fictionalDemoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Fictional demo service (not verified)'**
+  String get fictionalDemoNotice;
+
+  /// No description provided for @openNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get openNavigation;
+
+  /// No description provided for @recommendedServicesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended nearby services (fictional demo)'**
+  String get recommendedServicesHeading;
+
+  /// No description provided for @mythsAndFactsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Myths vs. Facts'**
+  String get mythsAndFactsTitle;
+
+  /// No description provided for @keyPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Things to Know'**
+  String get keyPointsTitle;
+
+  /// No description provided for @findServicesForTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Find Support Services'**
+  String get findServicesForTopic;
+
+  /// No description provided for @staffPortalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'EnatSafe Staff Portal'**
+  String get staffPortalTitle;
+
+  /// No description provided for @staffPortalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure provider & emergency response access'**
+  String get staffPortalSubtitle;
+
+  /// No description provided for @staffSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider & Dispatch Sign-In'**
+  String get staffSignIn;
+
+  /// No description provided for @usernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Username'**
+  String get usernameLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @signInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signInButton;
+
+  /// No description provided for @signOutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutButton;
+
+  /// No description provided for @quickPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Demo Presets'**
+  String get quickPresets;
+
+  /// No description provided for @tapPresetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any role below to pre-fill credentials:'**
+  String get tapPresetHint;
+
+  /// No description provided for @referralsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Referrals'**
+  String get referralsTab;
+
+  /// No description provided for @dispatchTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Dispatch'**
+  String get dispatchTab;
+
+  /// No description provided for @liveSosFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Emergency SOS Feed'**
+  String get liveSosFeed;
+
+  /// No description provided for @callSurvivor.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Survivor'**
+  String get callSurvivor;
+
+  /// No description provided for @callContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Contact'**
+  String get callContact;
+
+  /// No description provided for @noReferralsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No referrals found under this filter'**
+  String get noReferralsMessage;
+
+  /// No description provided for @noAlertsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No active emergency alerts at this time.'**
+  String get noAlertsMessage;
 }
 
 class _AppLocalizationsDelegate

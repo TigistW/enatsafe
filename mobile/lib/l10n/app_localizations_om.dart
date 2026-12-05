@@ -22,13 +22,13 @@ class AppLocalizationsOm extends AppLocalizations {
   String get getStarted => 'Jalqabi';
 
   @override
-  String get langAmharic => 'Amharic';
+  String get langAmharic => 'አማርኛ';
 
   @override
-  String get langOromo => 'Oromo';
+  String get langOromo => 'Afaan Oromoo';
 
   @override
-  String get langTigrinya => 'Tigrinya';
+  String get langTigrinya => 'ትግርኛ';
 
   @override
   String get langEnglish => 'English';
@@ -110,7 +110,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get orCall => 'Ykn bilbili:';
 
   @override
-  String get emergencyNumberPlaceholder => '[EMERGENCY NUMBER]';
+  String get emergencyNumberPlaceholder => '991';
 
   @override
   String get locationSharedNote =>
@@ -218,15 +218,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get topicSafetyTips => 'Gorsa Nageenyaa';
 
   @override
-  String get takeQuiz => 'Qormaata Fudhadhu';
-
-  @override
-  String get testKnowledge => 'Beekumsa kee madaali';
-
-  @override
-  String get startButton => 'Jalqabi';
-
-  @override
   String get allSetTitle => 'Hundi Qophaa\'eera!';
 
   @override
@@ -245,4 +236,166 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get deleteThisAndExit => 'Kana haqii bahi';
+
+  @override
+  String get helpWithMath => 'Gargaarsa herregaa?';
+
+  @override
+  String get coreFeaturesTitle => 'Qabeenya fi Deeggarsa Bu\'uuraa';
+
+  @override
+  String get coreFeaturesSubtitle =>
+      'Qajeelfama iccitii, tajaajila dhiyoo fi gargaarsa AI argadhu';
+
+  @override
+  String get rightsPrevention => 'Mirgaa fi ittisa';
+
+  @override
+  String get clinicsShelters => 'Kilinikootaa fi iddoowwan jireenyaa';
+
+  @override
+  String get aiCompanion => 'Hiriyaa AI 24/7';
+
+  @override
+  String get protectionPlans => 'Karoora eegumsaa';
+
+  @override
+  String get sosBannerSubtitle =>
+      'Tuqa tokkoon gabaasa kallattii fi akeekkachiisa GPS';
+
+  @override
+  String get checkReferralStatusTitle => 'Haala Riferraalii Koo Ilaali';
+
+  @override
+  String get checkReferralStatusSubtitle =>
+      'Koodii wabii kee galchi (fkn K7M-4XQ). Haalli qofti deebi\'a.';
+
+  @override
+  String get checkButton => 'Madaali';
+
+  @override
+  String get statusLabel => 'Haala:';
+
+  @override
+  String get changePinsTitle =>
+      'Lakkoofsa Iccitii Dhugaa fi Dirqisiisaa Jijjiiri';
+
+  @override
+  String get changePinsSubtitle =>
+      'Daqiiqaa 1 booda ofumaan cufama · Bahiinsaaf bilbila raasi';
+
+  @override
+  String get providerPortalTitle =>
+      'Poortaalii Tajaajiltootaa (Kilinika fi Seera)';
+
+  @override
+  String get providerPortalSubtitle =>
+      'Riferraalii hayyamame ilaali fi dhimmoota hoggani';
+
+  @override
+  String get dispatcherTitle => 'Wiirtuu Nageenyaa fi Ergaa Ariifataa';
+
+  @override
+  String get dispatcherSubtitle =>
+      'Akeekkachiisa SOS kallattii, kaartaa GPS fi tajaajila ariifataa';
+
+  @override
+  String get deleteEverythingTitle => 'Waan Hunda Haqii Bahi';
+
+  @override
+  String get deleteConfirmTitle => 'Waan hunda haquu barbaaddaa?';
+
+  @override
+  String get deleteConfirmBody =>
+      'Kun kuusaa iccitii, tajaajila olkaawwamee fi lakkoofsa iccitii kee ni haqa; gara herregaatti deebi\'a.';
+
+  @override
+  String get cancelButton => 'Dhiisi';
+
+  @override
+  String get saveButton => 'Olkaawi';
+
+  @override
+  String get updatePinsDialogTitle => 'Lakkoofsa Iccitii Herregaa Haaresi';
+
+  @override
+  String get pinDefaultsHint =>
+      'Durtii: Iccitii Dhugaa 1999 · Iccitii Dirqisiisaa 0000';
+
+  @override
+  String get newRealPinLabel => 'Lakkoofsa Iccitii Dhugaa Haaraa';
+
+  @override
+  String get newDuressPinLabel => 'Lakkoofsa Iccitii Dirqisiisaa Haaraa';
+
+  @override
+  String get selectLanguageTitle => 'Afaan Filadhu';
+
+  @override
+  String get fictionalDemoNotice => 'Tajaajila yaalii (hin mirkanoofne)';
+
+  @override
+  String get openNavigation => 'Kallattii';
+
+  @override
+  String get recommendedServicesHeading =>
+      'Tajaajiloota naannoo gorfaman (yaalii)';
+
+  @override
+  String get mythsAndFactsTitle => 'Sheekkoo fi Dhugaa';
+
+  @override
+  String get keyPointsTitle => 'Qabxiilee Ijoo Beekamuu Qaban';
+
+  @override
+  String get findServicesForTopic => 'Tajaajila Deeggarsaa Barbaadi';
+
+  @override
+  String get staffPortalTitle => 'Poortaalii Hojjattootaa fi Hiriyootaa';
+
+  @override
+  String get staffPortalSubtitle =>
+      'Seensa tajaajiltootaa fi deebii ariifataa amansiisaa';
+
+  @override
+  String get staffSignIn => 'Seensa Tajaajiltootaa fi Ergaa';
+
+  @override
+  String get usernameLabel => 'Maqaa Hojjataa';
+
+  @override
+  String get passwordLabel => 'Jecha Iccitii';
+
+  @override
+  String get signInButton => 'Seeni';
+
+  @override
+  String get signOutButton => 'Bahi';
+
+  @override
+  String get quickPresets => 'Akaakuuwwan Yaalii Ariifataa';
+
+  @override
+  String get tapPresetHint => 'Odeeffannoo guutuuf gahee armaan gadii tuqi:';
+
+  @override
+  String get referralsTab => 'Riferraalii Tajaajilaa';
+
+  @override
+  String get dispatchTab => 'Ergaa Ariifataa';
+
+  @override
+  String get liveSosFeed => 'Gabaasa SOS Ariifataa Kallattii';
+
+  @override
+  String get callSurvivor => 'Nama Miidhameef Bilbili';
+
+  @override
+  String get callContact => 'Nama Quunnamtiif Bilbili';
+
+  @override
+  String get noReferralsMessage => 'Riferraaliin hin argamne';
+
+  @override
+  String get noAlertsMessage => 'Yeroo ammaa akeekkachiisni hin jiru.';
 }

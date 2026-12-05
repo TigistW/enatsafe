@@ -321,7 +321,7 @@ class _SupportServicesScreenState extends ConsumerState<SupportServicesScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '${activeService.type.displayLabel} · ${activeService.distanceKm} km · ${activeService.hours}',
+                        '${activeService.type.localizedLabel(langCode)} · ${activeService.distanceKm} km · ${activeService.hours}',
                         style: EnatTheme.bodyStyle(
                           size: 13.5,
                           color: EnatColors.mutedText,

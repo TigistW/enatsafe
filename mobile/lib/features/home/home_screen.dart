@@ -95,7 +95,107 @@ class HomeScreen extends ConsumerWidget {
                         painter: _SistersHeroPainter(),
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
+
+                    // Direct Emergency SOS Card (readily available on first dashboard screen)
+                    InkWell(
+                      onTap: () => context.push('/sos'),
+                      borderRadius: BorderRadius.circular(22),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              EnatColors.sosBackground,
+                              Color(0xFF9E1B32),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(22),
+                          boxShadow: [
+                            BoxShadow(
+                              color: EnatColors.sosBackground.withOpacity(0.28),
+                              blurRadius: 12,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 42,
+                              height: 42,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.18),
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.warning_amber_rounded,
+                                color: Colors.white,
+                                size: 24,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                    Text(
+                                      l10n.emergencySosTitle,
+                                      style: EnatTheme.headingStyle(
+                                        size: 16.5,
+                                        weight: FontWeight.w700,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      l10n.sosBannerSubtitle,
+                                      style: EnatTheme.bodyStyle(
+                                        size: 12.5,
+                                        color: Colors.white.withOpacity(0.85),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: EnatColors.sosButtonRed,
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.2),
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: const Text(
+                                'SOS',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
 
                     // Need Help Now? card
                     EnatCard(
@@ -147,37 +247,8 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 16),
 
-                    // 2x2 Action Grid
-                    GridView.count(
-                      crossAxisCount: 2,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisSpacing: 14,
-                      mainAxisSpacing: 14,
-                      childAspectRatio: 1.05,
-                      children: [
-                        _HomeTile(
-                          icon: Icons.menu_book_outlined,
-                          title: l10n.tileLearnTitle,
-                          onTap: () => context.push('/learn'),
-                        ),
-                        _HomeTile(
-                          icon: Icons.location_on_outlined,
-                          title: l10n.tileServicesTitle,
-                          onTap: () => context.push('/services'),
-                        ),
-                        _HomeTile(
-                          icon: Icons.chat_bubble_outline_rounded,
-                          title: l10n.tileChatTitle,
-                          onTap: () => context.push('/chat'),
-                        ),
-                        _HomeTile(
-                          icon: Icons.verified_user_outlined,
-                          title: l10n.tileSafetyTipsTitle,
-                          onTap: () => context.push('/learn?topic=safety-tips'),
-                        ),
-                      ],
-                    ),
+                    // Core 4 Features consolidated inside a single master card
+                    _CoreFeaturesCard(l10n: l10n),
                   ],
                 ),
               ),
@@ -261,50 +332,198 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _HomeTile extends StatelessWidget {
+class _CoreFeaturesCard extends StatelessWidget {
+  final AppLocalizations l10n;
+
+  const _CoreFeaturesCard({required this.l10n});
+
+  @override
+  Widget build(BuildContext context) {
+    return EnatCard(
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: EnatColors.iconTileBg,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.auto_awesome_rounded,
+                  color: EnatColors.primaryPurple,
+                  size: 18,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.coreFeaturesTitle,
+                      style: EnatTheme.headingStyle(
+                        size: 16.5,
+                        weight: FontWeight.w700,
+                        color: EnatColors.deepPlum,
+                      ),
+                    ),
+                    const SizedBox(height: 1),
+                    Text(
+                      l10n.coreFeaturesSubtitle,
+                      style: EnatTheme.bodyStyle(
+                        size: 12,
+                        color: EnatColors.mutedText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          const Divider(height: 1, color: EnatColors.borderLight),
+          const SizedBox(height: 14),
+
+          // 2x2 Feature Quadrants
+          Row(
+            children: [
+              Expanded(
+                child: _CoreFeatureItem(
+                  icon: Icons.menu_book_rounded,
+                  iconColor: EnatColors.primaryPurple,
+                  iconBg: EnatColors.softLavender,
+                  title: l10n.tileLearnTitle,
+                  subtitle: l10n.rightsPrevention,
+                  onTap: () => context.push('/learn'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _CoreFeatureItem(
+                  icon: Icons.location_on_rounded,
+                  iconColor: const Color(0xFF0D9488),
+                  iconBg: const Color(0xFFCCFBF1),
+                  title: l10n.tileServicesTitle,
+                  subtitle: l10n.clinicsShelters,
+                  onTap: () => context.push('/services'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _CoreFeatureItem(
+                  icon: Icons.chat_bubble_rounded,
+                  iconColor: EnatColors.vibrantPurple,
+                  iconBg: const Color(0xFFEDE9FE),
+                  title: l10n.tileChatTitle,
+                  subtitle: l10n.aiCompanion,
+                  onTap: () => context.push('/chat'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _CoreFeatureItem(
+                  icon: Icons.verified_user_rounded,
+                  iconColor: const Color(0xFFD97706),
+                  iconBg: const Color(0xFFFEF3C7),
+                  title: l10n.tileSafetyTipsTitle,
+                  subtitle: l10n.protectionPlans,
+                  onTap: () => context.push('/learn?topic=safety-tips'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoreFeatureItem extends StatelessWidget {
   final IconData icon;
+  final Color iconColor;
+  final Color iconBg;
   final String title;
+  final String subtitle;
   final VoidCallback onTap;
 
-  const _HomeTile({
+  const _CoreFeatureItem({
     required this.icon,
+    required this.iconColor,
+    required this.iconBg,
     required this.title,
+    required this.subtitle,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return EnatCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: EnatColors.iconTileBg,
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: Icon(
-              icon,
-              color: EnatColors.primaryPurple,
-              size: 22,
-            ),
+    return Material(
+      color: EnatColors.backgroundLavender.withOpacity(0.55),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: iconBg,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(
+                      icon,
+                      color: iconColor,
+                      size: 20,
+                    ),
+                  ),
+                  const Spacer(),
+                  Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 13,
+                    color: EnatColors.mutedText.withOpacity(0.4),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: EnatTheme.headingStyle(
+                  size: 13.5,
+                  weight: FontWeight.w700,
+                  color: EnatColors.deepPlum,
+                  height: 1.25,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: EnatTheme.bodyStyle(
+                  size: 11.5,
+                  color: EnatColors.mutedText,
+                ),
+              ),
+            ],
           ),
-          const Spacer(),
-          Text(
-            title,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: EnatTheme.headingStyle(
-              size: 14.5,
-              weight: FontWeight.w600,
-              height: 1.25,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

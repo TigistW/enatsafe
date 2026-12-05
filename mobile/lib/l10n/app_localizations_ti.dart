@@ -106,7 +106,7 @@ class AppLocalizationsTi extends AppLocalizations {
   String get orCall => 'ወይ ደውሊ:';
 
   @override
-  String get emergencyNumberPlaceholder => '[EMERGENCY NUMBER]';
+  String get emergencyNumberPlaceholder => '991';
 
   @override
   String get locationSharedNote => 'ቦታኺ ምስ እሙናት ሰባት ጥራይ እዩ ዝካፈል።';
@@ -213,15 +213,6 @@ class AppLocalizationsTi extends AppLocalizations {
   String get topicSafetyTips => 'ምኽርታት ደሓንነት';
 
   @override
-  String get takeQuiz => 'ፈተና ውሰዲ';
-
-  @override
-  String get testKnowledge => 'ፍልጠትኪ መርምሪ';
-
-  @override
-  String get startButton => 'ጀምሪ';
-
-  @override
   String get allSetTitle => 'ኩሉ ተዳልዩ ኣሎ!';
 
   @override
@@ -238,4 +229,158 @@ class AppLocalizationsTi extends AppLocalizations {
 
   @override
   String get deleteThisAndExit => 'ነዚ ሰርዚ እሞ ውጽኢ';
+
+  @override
+  String get helpWithMath => 'ሓገዝ ሒሳብ?';
+
+  @override
+  String get coreFeaturesTitle => 'ቀንዲ ናይ ደገፍን ሓበሬታን ምንጭታት';
+
+  @override
+  String get coreFeaturesSubtitle =>
+      'ምስጢራዊ መምርሒታት፣ ኣብ ቀረባ ዘለዉ ኣገልግሎታትን AI ደገፍን ርኸቢ';
+
+  @override
+  String get rightsPrevention => 'መሰላትን ምክልኻልን';
+
+  @override
+  String get clinicsShelters => 'ክሊኒካትን መዕቆቢታትን';
+
+  @override
+  String get aiCompanion => 'ናይ 24/7 AI መሻርኽቲ';
+
+  @override
+  String get protectionPlans => 'መደባት ደሓንነት';
+
+  @override
+  String get sosBannerSubtitle => 'ብ1-ጥወቓ ናይ ቀጥታ ስርጭትን ጂፒኤስ መጠንቀቕታን';
+
+  @override
+  String get checkReferralStatusTitle => 'ኩነታት ሪፈራለይ ርአ';
+
+  @override
+  String get checkReferralStatusSubtitle =>
+      'መወከሲ ኮድኪ ኣእትዊ (ንኣብነት K7M-4XQ)። ኩነታቱ ጥራይ እዩ ዝርአ።';
+
+  @override
+  String get checkButton => 'መርምሪ';
+
+  @override
+  String get statusLabel => 'ኩነታት፦';
+
+  @override
+  String get changePinsTitle => 'ናይ ሓቂን ናይ ምግ his ፒን ቀይሪ';
+
+  @override
+  String get changePinsSubtitle => 'ድሕሪ 1 ደቒቕ ብባዕሉ ይዕጾ · ንምውጻእ ስልኪ ኣንቀጥቅጢ';
+
+  @override
+  String get providerPortalTitle => 'ናይ ኣገልግሎት ወሃቢ ፖርታል (ክሊኒካትን ሕግን)';
+
+  @override
+  String get providerPortalSubtitle => 'ፍቓድ ዝተረኽበሎም ሪፈራላት ርአን ጉዳያት ኣመሓድርን';
+
+  @override
+  String get dispatcherTitle => 'ናይ ህጹጽ ሓደጋ ምቁጽጻር ማእከል';
+
+  @override
+  String get dispatcherSubtitle =>
+      'ቀጥታዊ ናይ SOS መጠንቀቕታታት፣ ናይ ጂፒኤስ ካርታታትን ህጹጽ ደገፍን';
+
+  @override
+  String get deleteEverythingTitle => 'ንኹሉ ሰርዝን ውጽእን';
+
+  @override
+  String get deleteConfirmTitle => 'ንኹሉ ክትሰርዝዮ ትደልዪ ዲኺ?';
+
+  @override
+  String get deleteConfirmBody =>
+      'እዚ ንዝተመስጠረ መረዳእታኺ፣ ዝተቐመጡ ኣገልግሎታትን ፒናትን ክድምስስ እዩ፤ ናብ ካልኩሌተር ክምለስ እዩ።';
+
+  @override
+  String get cancelButton => 'ሰርዝ';
+
+  @override
+  String get saveButton => 'ኣቐምጢ';
+
+  @override
+  String get updatePinsDialogTitle => 'ናይ ካልኩሌተር ፒን ሓድሽ ግበሪ';
+
+  @override
+  String get pinDefaultsHint => 'ቀንዲ ፒን፦ ናይ ሓቂ 1999 · ናይ ምግ his 0000';
+
+  @override
+  String get newRealPinLabel => 'ሓድሽ ናይ ሓቂ ፒን (ቁጽርታት)';
+
+  @override
+  String get newDuressPinLabel => 'ሓድሽ ናይ ምግ his ፒን (ቁጽርታት)';
+
+  @override
+  String get selectLanguageTitle => 'ቋንቋ ምረጺ';
+
+  @override
+  String get fictionalDemoNotice => 'ናይ ፈተነ ኣገልግሎት (ዘይተረጋገጸ)';
+
+  @override
+  String get openNavigation => 'ኣንፈት';
+
+  @override
+  String get recommendedServicesHeading => 'ዝምከሩ ናይ ቀረባ ኣገልግሎታት (ናይ ፈተነ)';
+
+  @override
+  String get mythsAndFactsTitle => 'ግጉይ ኣተሓሳስባታትን ሓቅታትን';
+
+  @override
+  String get keyPointsTitle => 'ክትፈልጥዮም ዘለዉኪ ቀንዲ ነጥብታት';
+
+  @override
+  String get findServicesForTopic => 'ናይ ደገፍ ኣገልግሎታት ርኸቢ';
+
+  @override
+  String get staffPortalTitle => 'ናይ ሰራሕተኛታትን መሻርኽትን ፖርታል';
+
+  @override
+  String get staffPortalSubtitle => 'ውሑስ ናይ ኣገልግሎት ወሃብትን ህጹጽ ምላሽን መእተዊ';
+
+  @override
+  String get staffSignIn => 'መእተዊ ኣገልግሎት ወሃብትን ምቁጽጻርን';
+
+  @override
+  String get usernameLabel => 'ስም ተጠቃሚ ሰራሕተኛ';
+
+  @override
+  String get passwordLabel => 'መሕለፊ ቃል';
+
+  @override
+  String get signInButton => 'እቶ';
+
+  @override
+  String get signOutButton => 'ውጻእ';
+
+  @override
+  String get quickPresets => 'ናይ ፈተነ መለያታት';
+
+  @override
+  String get tapPresetHint => 'መረዳእታ ንምምላእ ካብዞም ዝስዕቡ ሓደ ጥወቒ፦';
+
+  @override
+  String get referralsTab => 'ናይ ኣገልግሎት ሪፈራላት';
+
+  @override
+  String get dispatchTab => 'ናይ ህጹጽ ሓደጋ ምቁጽጻር';
+
+  @override
+  String get liveSosFeed => 'ቀጥታዊ ናይ ህጹጽ SOS ሓበሬታ';
+
+  @override
+  String get callSurvivor => 'ንተጠቃሚት ደውሊ';
+
+  @override
+  String get callContact => 'ንመወከሲ ሰብ ደውሊ';
+
+  @override
+  String get noReferralsMessage => 'ኣብዚ ዝተረኽበ ሪፈራል የለን';
+
+  @override
+  String get noAlertsMessage => 'ኣብዚ እዋን ንጡፍ ናይ ህጹጽ መጠንቀቕታ የለን।';
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:enatsafe/l10n/app_localizations.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -220,6 +221,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: EnatColors.backgroundLavender,
       body: SafeArea(
@@ -228,9 +230,9 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
             constraints: const BoxConstraints(maxWidth: 860),
             child: Column(
               children: [
-                _buildTopAppBar(),
+                _buildTopAppBar(l10n),
                 Expanded(
-                  child: _session == null ? _buildLoginView() : _buildStaffDashboard(),
+                  child: _session == null ? _buildLoginView(l10n) : _buildStaffDashboard(l10n),
                 ),
               ],
             ),
@@ -240,7 +242,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
     );
   }
 
-  Widget _buildTopAppBar() {
+  Widget _buildTopAppBar(AppLocalizations l10n) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       child: Row(
@@ -254,12 +256,12 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'EnatSafe Staff Portal',
+                  l10n.staffPortalTitle,
                   style: EnatTheme.headingStyle(size: 20, weight: FontWeight.w700),
                 ),
                 Text(
                   _session == null
-                      ? 'Secure provider & emergency response access'
+                      ? l10n.staffPortalSubtitle
                       : 'Logged in as ${_session!.username} (${_session!.role.toUpperCase()})',
                   style: EnatTheme.bodyStyle(
                     size: 12,
@@ -279,7 +281,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
             TextButton.icon(
               onPressed: _logout,
               icon: const Icon(Icons.logout_rounded, size: 16),
-              label: const Text('Sign out'),
+              label: Text(l10n.signOutButton),
               style: TextButton.styleFrom(foregroundColor: EnatColors.dangerRed),
             ),
           ],
@@ -288,7 +290,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
     );
   }
 
-  Widget _buildLoginView() {
+  Widget _buildLoginView(AppLocalizations l10n) {
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Column(
@@ -318,7 +320,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Provider & Dispatch Sign-In',
+                            l10n.staffSignIn,
                             style: EnatTheme.headingStyle(size: 18, weight: FontWeight.w700),
                           ),
                           Text(
@@ -334,7 +336,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                 TextField(
                   controller: _userController,
                   decoration: InputDecoration(
-                    labelText: 'Staff Username',
+                    labelText: l10n.usernameLabel,
                     prefixIcon: const Icon(Icons.person_outline_rounded),
                     filled: true,
                     fillColor: EnatColors.backgroundLavender,
@@ -349,7 +351,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                   controller: _passController,
                   obscureText: _obscurePassword,
                   decoration: InputDecoration(
-                    labelText: 'Password',
+                    labelText: l10n.passwordLabel,
                     prefixIcon: const Icon(Icons.lock_outline_rounded),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -390,7 +392,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                 ],
                 const SizedBox(height: 18),
                 EnatPillButton(
-                  label: _loading ? 'Authenticating...' : 'Sign In',
+                  label: _loading ? '...' : l10n.signInButton,
                   onPressed: _loading ? null : _login,
                 ),
               ],
@@ -408,14 +410,14 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                     const Icon(Icons.quickreply_outlined, size: 18, color: EnatColors.primaryPurple),
                     const SizedBox(width: 8),
                     Text(
-                      'Quick Demo Presets',
+                      l10n.quickPresets,
                       style: EnatTheme.headingStyle(size: 15, weight: FontWeight.w600),
                     ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Tap any role below to pre-fill credentials:',
+                  l10n.tapPresetHint,
                   style: EnatTheme.bodyStyle(size: 12.5, color: EnatColors.mutedText),
                 ),
                 const SizedBox(height: 14),
@@ -465,7 +467,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
     );
   }
 
-  Widget _buildStaffDashboard() {
+  Widget _buildStaffDashboard(AppLocalizations l10n) {
     final session = _session!;
 
     if (session.isAdmin) {
@@ -478,9 +480,9 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
               labelColor: EnatColors.primaryPurple,
               unselectedLabelColor: EnatColors.mutedText,
               indicatorColor: EnatColors.primaryPurple,
-              tabs: const [
-                Tab(icon: Icon(Icons.medical_services_outlined), text: 'Service Referrals'),
-                Tab(icon: Icon(Icons.emergency_outlined), text: 'Emergency Dispatch'),
+              tabs: [
+                Tab(icon: const Icon(Icons.medical_services_outlined), text: l10n.referralsTab),
+                Tab(icon: const Icon(Icons.emergency_outlined), text: l10n.dispatchTab),
               ],
             ),
           ),
@@ -488,24 +490,24 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
             child: TabBarView(
               controller: _tabController,
               children: [
-                _buildReferralsTab(),
-                _buildDispatchTab(),
+                _buildReferralsTab(l10n),
+                _buildDispatchTab(l10n),
               ],
             ),
           ),
         ],
       );
     } else if (session.isDispatcher) {
-      return _buildDispatchTab();
+      return _buildDispatchTab(l10n);
     } else {
-      return _buildReferralsTab();
+      return _buildReferralsTab(l10n);
     }
   }
 
   // -------------------------------------------------------------
   // PROVIDER / REFERRALS TAB
   // -------------------------------------------------------------
-  Widget _buildReferralsTab() {
+  Widget _buildReferralsTab(AppLocalizations l10n) {
     if (_loading && _referrals.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -544,7 +546,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                       const Icon(Icons.inbox_outlined, size: 48, color: EnatColors.mutedText),
                       const SizedBox(height: 12),
                       Text(
-                        'No referrals under "${_referralFilter.toUpperCase()}"',
+                        l10n.noReferralsMessage,
                         style: EnatTheme.bodyStyle(size: 15, color: EnatColors.mutedText),
                       ),
                     ],
@@ -556,7 +558,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                     padding: const EdgeInsets.all(16),
                     itemCount: filtered.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (context, idx) => _buildReferralCard(filtered[idx]),
+                    itemBuilder: (context, idx) => _buildReferralCard(filtered[idx], l10n),
                   ),
                 ),
         ),
@@ -573,7 +575,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
     );
   }
 
-  Widget _buildReferralCard(ProviderReferralItem item) {
+  Widget _buildReferralCard(ProviderReferralItem item, AppLocalizations l10n) {
     final hasPhone = item.consentedFields['phone'] != null &&
         item.consentedFields['phone'].toString().trim().isNotEmpty;
     final phone = item.consentedFields['phone']?.toString().trim() ?? '';
@@ -660,7 +662,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
             OutlinedButton.icon(
               onPressed: () => _launchCall(phone),
               icon: const Icon(Icons.call_outlined, size: 16),
-              label: Text('Call Survivor ($phone)'),
+              label: Text('${l10n.callSurvivor} ($phone)'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: EnatColors.successGreen,
                 side: const BorderSide(color: EnatColors.successGreen),
@@ -759,7 +761,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
   // -------------------------------------------------------------
   // DISPATCHER TAB
   // -------------------------------------------------------------
-  Widget _buildDispatchTab() {
+  Widget _buildDispatchTab(AppLocalizations l10n) {
     if (_loading && _alerts.isEmpty) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -781,12 +783,12 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
               ),
               const SizedBox(width: 8),
               Text(
-                'Live Emergency SOS Feed (${_alerts.length} active)',
+                '${l10n.liveSosFeed} (${_alerts.length})',
                 style: EnatTheme.headingStyle(size: 14, weight: FontWeight.w600),
               ),
               const Spacer(),
               Text(
-                _autoRefreshEnabled ? 'Auto-refreshing (15s)' : 'Manual',
+                _autoRefreshEnabled ? 'Auto (15s)' : 'Manual',
                 style: EnatTheme.bodyStyle(size: 11.5, color: EnatColors.mutedText),
               ),
               Switch(
@@ -809,7 +811,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                       const Icon(Icons.shield_outlined, size: 48, color: EnatColors.successGreen),
                       const SizedBox(height: 12),
                       Text(
-                        'No active emergency alerts at this time.',
+                        l10n.noAlertsMessage,
                         style: EnatTheme.bodyStyle(size: 15, color: EnatColors.mutedText),
                       ),
                     ],
@@ -821,7 +823,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                     padding: const EdgeInsets.all(16),
                     itemCount: _alerts.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 14),
-                    itemBuilder: (context, idx) => _buildAlertCard(_alerts[idx]),
+                    itemBuilder: (context, idx) => _buildAlertCard(_alerts[idx], l10n),
                   ),
                 ),
         ),
@@ -829,7 +831,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
     );
   }
 
-  Widget _buildAlertCard(DispatchAlertItem alert) {
+  Widget _buildAlertCard(DispatchAlertItem alert, AppLocalizations l10n) {
     final hasCoords = alert.lat != null && alert.lng != null;
     final contactPhone = alert.contact?['phone']?.toString().trim();
     final contactNick = alert.contact?['nickname']?.toString().trim();
@@ -971,7 +973,7 @@ class _StaffPortalScreenState extends ConsumerState<StaffPortalScreen> with Sing
                   OutlinedButton.icon(
                     onPressed: () => _launchCall(contactPhone),
                     icon: const Icon(Icons.call, size: 14),
-                    label: Text('Call $contactPhone'),
+                    label: Text('${l10n.callContact} $contactPhone'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: EnatColors.successGreen,
                       side: const BorderSide(color: EnatColors.successGreen),

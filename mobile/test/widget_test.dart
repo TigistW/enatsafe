@@ -132,4 +132,21 @@ void main() {
     expect(find.text('Memorise it. It is not saved on this phone.'),
         findsOneWidget);
   });
+
+  testWidgets('SOS Emergency is readily available on the first calculator screen', (tester) async {
+    await tester.pumpWidget(_buildTestApp());
+    await tester.pumpAndSettle();
+
+    // Verify disguised SOS button exists right on the first calculator screen
+    expect(find.byKey(const Key('calc_sos_button')), findsOneWidget);
+    expect(find.text('Help with math?'), findsOneWidget);
+
+    // Tap SOS button directly from calculator
+    await tester.tap(find.byKey(const Key('calc_sos_button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Verify Emergency SOS screen opens immediately
+    expect(find.text('Emergency SOS'), findsWidgets);
+  });
 }

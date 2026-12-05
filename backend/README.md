@@ -1,6 +1,6 @@
 # EnatSafe Backend
 
-FastAPI backend for EnatSafe (demo prototype). All content is fictional (`verified: false`). Emergency number placeholder: `[EMERGENCY NUMBER]`.
+FastAPI backend for EnatSafe (demo prototype). All content is fictional (`verified: false`). Emergency number: `991`.
 
 ## Structure
 - `api/` - FastAPI app, scripts, tests, Docker setup

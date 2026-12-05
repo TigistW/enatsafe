@@ -106,7 +106,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get orCall => 'ወይም ይደውሉ፦';
 
   @override
-  String get emergencyNumberPlaceholder => '[EMERGENCY NUMBER]';
+  String get emergencyNumberPlaceholder => '991';
 
   @override
   String get locationSharedNote => 'አካባቢዎ የሚጋራው ከታመኑ ሰዎች ጋር ብቻ ነው።';
@@ -213,15 +213,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get topicSafetyTips => 'የደህንነት ምክሮች';
 
   @override
-  String get takeQuiz => 'ፈተና ይውሰዱ';
-
-  @override
-  String get testKnowledge => 'እውቀትዎን ይፈትሹ';
-
-  @override
-  String get startButton => 'ጀምር';
-
-  @override
   String get allSetTitle => 'ሁሉም ተዘጋጅቷል!';
 
   @override
@@ -238,4 +229,158 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get deleteThisAndExit => 'ይህንን ሰርዝ እና ውጣ';
+
+  @override
+  String get helpWithMath => 'የሂሳብ እርዳታ?';
+
+  @override
+  String get coreFeaturesTitle => 'ዋና የድጋፍ እና የመረጃ ምንጮች';
+
+  @override
+  String get coreFeaturesSubtitle =>
+      'ምስጢራዊ መመሪያዎችን፣ በአቅራቢያ ያሉ አገልግሎቶችን እና AI ድጋፍን ያግኙ';
+
+  @override
+  String get rightsPrevention => 'መብቶች እና መከላከል';
+
+  @override
+  String get clinicsShelters => 'ክሊኒኮች እና መጠለያዎች';
+
+  @override
+  String get aiCompanion => 'የ24/7 AI ረዳት';
+
+  @override
+  String get protectionPlans => 'የደህንነት እቅዶች';
+
+  @override
+  String get sosBannerSubtitle => 'በ1-ንክኪ የቀጥታ ስርጭት እና የጂፒኤስ ማንቂያ';
+
+  @override
+  String get checkReferralStatusTitle => 'የሪፈራል ሁኔታዬን እይ';
+
+  @override
+  String get checkReferralStatusSubtitle =>
+      'የማጣቀሻ ኮድዎን ያስገቡ (ለምሳሌ K7M-4XQ)። ሁኔታው ብቻ ይታያል።';
+
+  @override
+  String get checkButton => 'መርምር';
+
+  @override
+  String get statusLabel => 'ሁኔታ፦';
+
+  @override
+  String get changePinsTitle => 'እውነተኛ እና የአስገዳጅ ፒኖችን ቀይር';
+
+  @override
+  String get changePinsSubtitle =>
+      'ከ1 ደቂቃ ስራ ማጣት በኋላ በራስ-ሰር ይዘጋል · ለመውጣት ስልኩን ያንቀጥቅጡ';
+
+  @override
+  String get providerPortalTitle => 'የአገልግሎት ሰጪ ፖርታል (ክሊኒኮች እና ህግ)';
+
+  @override
+  String get providerPortalSubtitle => 'የተፈቀደላቸውን ሪፈራሎች ይመልከቱ እና ጉዳዮችን ያስተዳድሩ';
+
+  @override
+  String get dispatcherTitle => 'የአስቸኳይ ጊዜ መቆጣጠሪያ ማዕከል';
+
+  @override
+  String get dispatcherSubtitle => 'የቀጥታ የSOS ማንቂያዎች፣ የጂፒኤስ ካርታዎች እና ፈጣን እርዳታ';
+
+  @override
+  String get deleteEverythingTitle => 'ሁሉንም ሰርዝ እና ውጣ';
+
+  @override
+  String get deleteConfirmTitle => 'ሁሉንም መሰረዝ ይፈልጋሉ?';
+
+  @override
+  String get deleteConfirmBody =>
+      'ይህ የተመሰጠረውን መረጃዎን፣ የተቀመጡ አገልግሎቶችን እና ብጁ ፒኖችን ያጠፋል፤ ወደ ማስያ ይመለሳል።';
+
+  @override
+  String get cancelButton => 'ይቅር';
+
+  @override
+  String get saveButton => 'አስቀምጥ';
+
+  @override
+  String get updatePinsDialogTitle => 'የማስያ ፒኖችን ያዘምኑ';
+
+  @override
+  String get pinDefaultsHint => 'ነባሪዎች፦ እውነተኛ ፒን 1999 · የአስገዳጅ ፒን 0000';
+
+  @override
+  String get newRealPinLabel => 'አዲስ እውነተኛ ፒን (ቁጥሮች)';
+
+  @override
+  String get newDuressPinLabel => 'አዲስ የአስገዳጅ ፒን (ቁጥሮች)';
+
+  @override
+  String get selectLanguageTitle => 'ቋንቋ ይምረጡ';
+
+  @override
+  String get fictionalDemoNotice => 'ምናባዊ የሙከራ መረጃ (ያልተረጋገጠ)';
+
+  @override
+  String get openNavigation => 'አቅጣጫ';
+
+  @override
+  String get recommendedServicesHeading => 'የሚመከሩ የቅርብ አገልግሎቶች (ምናባዊ ሙከራ)';
+
+  @override
+  String get mythsAndFactsTitle => 'የተሳሳቱ አመለካከቶች እና እውነታዎች';
+
+  @override
+  String get keyPointsTitle => 'ማወቅ ያለብዎት ዋና ዋና ነጥቦች';
+
+  @override
+  String get findServicesForTopic => 'የድጋፍ አገልግሎቶችን ያግኙ';
+
+  @override
+  String get staffPortalTitle => 'የሰራተኞች እና የአጋሮች ፖርታል';
+
+  @override
+  String get staffPortalSubtitle => 'ደህንነቱ የተጠበቀ የአገልግሎት ሰጪ እና የአስቸኳይ ምላሽ መግቢያ';
+
+  @override
+  String get staffSignIn => 'የአገልግሎት ሰጪ እና መቆጣጠሪያ መግቢያ';
+
+  @override
+  String get usernameLabel => 'የሰራተኛ የተጠቃሚ ስም';
+
+  @override
+  String get passwordLabel => 'የይለፍ ቃል';
+
+  @override
+  String get signInButton => 'ግባ';
+
+  @override
+  String get signOutButton => 'ውጣ';
+
+  @override
+  String get quickPresets => 'ፈጣን የሙከራ መለያዎች';
+
+  @override
+  String get tapPresetHint => 'መረጃዎችን በራስ-ሰር ለመሙላት ከታች ካሉት ሚናዎች አንዱን ይንኩ፦';
+
+  @override
+  String get referralsTab => 'የአገልግሎት ሪፈራሎች';
+
+  @override
+  String get dispatchTab => 'የአስቸኳይ ጊዜ መቆጣጠሪያ';
+
+  @override
+  String get liveSosFeed => 'የቀጥታ የአስቸኳይ SOS መረጃ';
+
+  @override
+  String get callSurvivor => 'ለተጠቃሚው ይደውሉ';
+
+  @override
+  String get callContact => 'ለተገናኙት ሰው ይደውሉ';
+
+  @override
+  String get noReferralsMessage => 'በዚህ ማጣሪያ ስር የተገኘ ሪፈራል የለም';
+
+  @override
+  String get noAlertsMessage => 'በአሁኑ ሰዓት ንቁ የአስቸኳይ ማንቂያ የለም።';
 }

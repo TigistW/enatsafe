@@ -105,7 +105,7 @@ updated: 2026-12-04
 
 ## Overview
 {detail}
-This is a fictional demo guide for EnatSafe. It is not verified and is not legal, medical, or emergency advice. If you are in immediate danger, contact local emergency services: [EMERGENCY NUMBER].
+This is a fictional demo guide for EnatSafe. It is not verified and is not legal, medical, or emergency advice. If you are in immediate danger, contact local emergency services: 991.
 
 ## What you can do
 - Consider reaching out to a trusted person or a local support service.
@@ -120,7 +120,7 @@ This is a fictional demo guide for EnatSafe. It is not verified and is not legal
 4. Ask a service provider about confidentiality before sharing personal details.
 
 ## When to seek help
-If you feel unsafe or need support, you can contact a nearby service from the directory. For urgent danger, use the emergency option or call [EMERGENCY NUMBER]. This guide cannot assess risk or tell you what decision to make.
+If you feel unsafe or need support, you can contact a nearby service from the directory. For urgent danger, use the emergency option or call 991. This guide cannot assess risk or tell you what decision to make.
 """
         else:
             detail = TOPIC_DETAILS_AM[topic_id]
@@ -139,7 +139,7 @@ machine-translated: needs native review
 
 ## አጠቃላይ መረጃ
 {detail}
-ይህ ለEnatSafe የተዘጋጀ ምናባዊ የሙከራ መመሪያ ነው። ያልተረጋገጠ ነው እና የህግ፣ የህክምና ወይም የአደጋ ጊዜ ምክር አይደለም። በአስቸኳይ አደጋ ውስጥ ከሆኑ የአካባቢውን የአስቸኳይ አገልግሎት ይደውሉ፡ [EMERGENCY NUMBER]።
+ይህ ለEnatSafe የተዘጋጀ ምናባዊ የሙከራ መመሪያ ነው። ያልተረጋገጠ ነው እና የህግ፣ የህክምና ወይም የአደጋ ጊዜ ምክር አይደለም። በአስቸኳይ አደጋ ውስጥ ከሆኑ የአካባቢውን የአስቸኳይ አገልግሎት ይደውሉ፡ 991።
 
 ## ምን ማድረግ እንደሚቻል
 - ለሚያምኑት ሰው ወይም ለአካባቢ ድጋፍ አገልግሎት መድረስ ያስቡ።
@@ -153,7 +153,7 @@ machine-translated: needs native review
 4. የግል መረጃ ከማጋራትዎ በፊት ስለ ሚስጥራዊነት የአገልግሎት ሰጪውን ይጠይቁ።
 
 ## መቼ እርዳታ መፈለግ እንደሚገባ
-ደህንነት ካልተሰማዎት ወይም ድጋፍ ከፈለጉ ከማውጫው ውስጥ በአቅራቢያ ያለ አገልግሎት ማግኘት ይችላሉ። ለአስቸኳይ አደጋ የአስቸኳይ አማራጩን ይጠቀሙ ወይም [EMERGENCY NUMBER] ይደውሉ። ይህ መመሪያ አደጋን መገምገም ወይም ውሳኔ መስጠት አይችልም።
+ደህንነት ካልተሰማዎት ወይም ድጋፍ ከፈለጉ ከማውጫው ውስጥ በአቅራቢያ ያለ አገልግሎት ማግኘት ይችላሉ። ለአስቸኳይ አደጋ የአስቸኳይ አማራጩን ይጠቀሙ ወይም 991 ይደውሉ። ይህ መመሪያ አደጋን መገምገም ወይም ውሳኔ መስጠት አይችልም።
 """
         (out_dir / f"{topic_id}.md").write_text(body, encoding="utf-8")
 

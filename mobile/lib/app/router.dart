@@ -20,8 +20,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: '/calculator',
     redirect: (context, state) {
       final path = state.uri.path;
-      // Calculator and Staff/Provider/Dispatch portals are accessible without survivor PIN.
+      // Calculator, SOS Emergency, and Staff/Provider/Dispatch portals are accessible without survivor PIN.
       if (path == '/calculator' ||
+          path == '/sos' ||
           path == '/provider' ||
           path == '/dispatch' ||
           path == '/staff') {

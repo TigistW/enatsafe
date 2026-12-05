@@ -40,18 +40,16 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
     });
   }
 
-  Future<void> _confirmDeleteAll() async {
+  Future<void> _confirmDeleteAll(AppLocalizations l10n) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete everything?'),
-        content: const Text(
-          'This will wipe your encrypted vault, cached services, and custom PINs, and return to the calculator.',
-        ),
+        title: Text(l10n.deleteConfirmTitle),
+        content: Text(l10n.deleteConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancelButton),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -59,7 +57,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Delete Everything'),
+            child: Text(l10n.deleteEverythingTitle),
           ),
         ],
       ),
@@ -69,36 +67,36 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
     }
   }
 
-  Future<void> _openPinDialog() async {
+  Future<void> _openPinDialog(AppLocalizations l10n) async {
     final realCtrl = TextEditingController();
     final duressCtrl = TextEditingController();
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Update Calculator PINs'),
+        title: Text(l10n.updatePinsDialogTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Demo defaults: Real PIN 1999 · Duress PIN 0000',
-              style: TextStyle(fontSize: 12.5, color: EnatColors.mutedText),
+            Text(
+              l10n.pinDefaultsHint,
+              style: const TextStyle(fontSize: 12.5, color: EnatColors.mutedText),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: realCtrl,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'New Real PIN (digits)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l10n.newRealPinLabel,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: duressCtrl,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'New Duress PIN (digits)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l10n.newDuressPinLabel,
+                border: const OutlineInputBorder(),
               ),
             ),
           ],
@@ -106,7 +104,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancelButton),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -116,7 +114,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                   );
               if (ctx.mounted) Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: Text(l10n.saveButton),
           ),
         ],
       ),
@@ -150,7 +148,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Check My Referral Status',
+                          l10n.checkReferralStatusTitle,
                           style: EnatTheme.headingStyle(
                             size: 16.5,
                             weight: FontWeight.w700,
@@ -158,7 +156,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Enter your reference code (e.g. K7M-4XQ). Only the status is returned.',
+                          l10n.checkReferralStatusSubtitle,
                           style: EnatTheme.bodyStyle(
                             size: 13,
                             color: EnatColors.mutedText,
@@ -185,7 +183,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                             ),
                             const SizedBox(width: 10),
                             EnatPillButton(
-                              label: _checking ? '...' : 'Check',
+                              label: _checking ? '...' : l10n.checkButton,
                               expand: false,
                               height: 48,
                               onPressed: _checking ? null : _checkStatus,
@@ -204,7 +202,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
-                              'Status: ${_statusResult!.replaceAll('_', ' ').toUpperCase()}',
+                              '${l10n.statusLabel} ${_statusResult!.replaceAll('_', ' ').toUpperCase()}',
                               style: EnatTheme.headingStyle(
                                 size: 14,
                                 weight: FontWeight.w700,
@@ -224,7 +222,7 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Language',
+                          l10n.selectLanguageTitle,
                           style: EnatTheme.headingStyle(
                             size: 16.5,
                             weight: FontWeight.w700,
@@ -279,12 +277,10 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                             Icons.lock_outline_rounded,
                             color: EnatColors.primaryPurple,
                           ),
-                          title: const Text('Change Real & Duress PINs'),
-                          subtitle: const Text(
-                            'Auto-locks after 1 min idle · Shake to exit',
-                          ),
+                          title: Text(l10n.changePinsTitle),
+                          subtitle: Text(l10n.changePinsSubtitle),
                           trailing: const Icon(Icons.chevron_right_rounded),
-                          onTap: _openPinDialog,
+                          onTap: () => _openPinDialog(l10n),
                         ),
                         const Divider(height: 1, color: EnatColors.borderLight),
                         ListTile(
@@ -292,10 +288,8 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                             Icons.medical_services_outlined,
                             color: EnatColors.primaryPurple,
                           ),
-                          title: const Text('Provider Portal (Clinics & Legal)'),
-                          subtitle: const Text(
-                            'View consented referrals & manage cases',
-                          ),
+                          title: Text(l10n.providerPortalTitle),
+                          subtitle: Text(l10n.providerPortalSubtitle),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () => context.push('/provider'),
                         ),
@@ -305,8 +299,8 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
                             Icons.local_police_outlined,
                             color: EnatColors.primaryPurple,
                           ),
-                          title: const Text('Emergency Dispatch Center'),
-                          subtitle: const Text('Live SOS alerts, GPS maps & responder dispatch'),
+                          title: Text(l10n.dispatcherTitle),
+                          subtitle: Text(l10n.dispatcherSubtitle),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () => context.push('/dispatch'),
                         ),
@@ -317,11 +311,11 @@ class _MoreScreenState extends ConsumerState<MoreScreen> {
 
                   // Delete Everything
                   EnatPillButton(
-                    label: 'Delete Everything & Exit',
+                    label: l10n.deleteEverythingTitle,
                     outlined: true,
                     color: EnatColors.dangerRed,
                     leadingIcon: Icons.delete_forever_outlined,
-                    onPressed: _confirmDeleteAll,
+                    onPressed: () => _confirmDeleteAll(l10n),
                   ),
                 ],
               ),

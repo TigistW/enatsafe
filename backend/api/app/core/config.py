@@ -13,11 +13,11 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     field_encryption_key: str = ""
-    cors_origins: str = "http://localhost:3000,http://localhost:5173"
+    cors_origins: str = "*"
     rate_limit_per_minute: int = 60
     referral_retention_days: int = 30
     alert_location_retention_hours: int = 24
-    emergency_number: str = "[EMERGENCY NUMBER]"
+    emergency_number: str = "991"
     knowledge_dir: str = "/knowledge"
 
     # Optional LLM (Groq). If unset, chat falls back to local knowledge excerpt.

@@ -250,12 +250,12 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
     final body = Uri.encodeComponent(
       'EMERGENCY SOS: I need immediate help. My location: $lat, $lng ($mapLink)',
     );
-    final uri = Uri.parse('sms:[EMERGENCY NUMBER]?body=$body');
+    final uri = Uri.parse('sms:991?body=$body');
     await launchUrl(uri);
   }
 
   Future<void> _callEmergency() async {
-    final uri = Uri.parse('tel:[EMERGENCY NUMBER]');
+    final uri = Uri.parse('tel:991');
     await launchUrl(uri);
   }
 
@@ -268,7 +268,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
       backgroundColor: EnatColors.sosBackground,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
           child: Column(
             children: [
               Align(
@@ -282,31 +282,31 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
               const Icon(
                 Icons.warning_amber_rounded,
                 color: Colors.white,
-                size: 68,
+                size: 52,
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
               Text(
                 l10n.emergencySosTitle,
                 textAlign: TextAlign.center,
                 style: EnatTheme.headingStyle(
-                  size: 32,
+                  size: 28,
                   weight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               Text(
                 activeAlert != null
                     ? 'Help requested · Code: ${activeAlert.code}'
                     : l10n.emergencySosSubtitle,
                 textAlign: TextAlign.center,
                 style: EnatTheme.bodyStyle(
-                  size: 16,
+                  size: 14.5,
                   color: Colors.white.withOpacity(0.92),
-                  height: 1.4,
+                  height: 1.35,
                 ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 18),
 
               if (activeAlert != null) ...[
                 Container(
@@ -389,40 +389,40 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                     animation: _holdController,
                     builder: (context, _) {
                       return SizedBox(
-                        width: 230,
-                        height: 230,
+                        width: 200,
+                        height: 200,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
                             Container(
-                              width: 226,
-                              height: 226,
+                              width: 196,
+                              height: 196,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.white.withOpacity(0.10),
                               ),
                             ),
                             Container(
-                              width: 196,
-                              height: 196,
+                              width: 172,
+                              height: 172,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Colors.white.withOpacity(0.16),
                               ),
                             ),
                             SizedBox(
-                              width: 186,
-                              height: 186,
+                              width: 164,
+                              height: 164,
                               child: CircularProgressIndicator(
                                 value: _holdController.value,
-                                strokeWidth: 6,
+                                strokeWidth: 5,
                                 color: Colors.white,
                                 backgroundColor: Colors.transparent,
                               ),
                             ),
                             Container(
-                              width: 170,
-                              height: 170,
+                              width: 150,
+                              height: 150,
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: EnatColors.sosButtonRed,
@@ -462,8 +462,8 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen>
                 ),
               ],
 
-              const SizedBox(height: 26),
-              // Or call: [EMERGENCY NUMBER]
+              const Spacer(),
+              // Or call: 991
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

@@ -9,6 +9,36 @@ enum ServiceType {
   final String displayLabel;
   const ServiceType(this.apiValue, this.displayLabel);
 
+  String localizedLabel(String langCode) {
+    switch (this) {
+      case ServiceType.health:
+        if (langCode == 'am') return 'የጤና አገልግሎት';
+        if (langCode == 'om') return 'Yaala Fayyaa';
+        if (langCode == 'ti') return 'ክንክን ጥዕና';
+        return 'Healthcare';
+      case ServiceType.legal:
+        if (langCode == 'am') return 'የህግ ድጋፍ';
+        if (langCode == 'om') return 'Gargaarsa Seeraa';
+        if (langCode == 'ti') return 'ሕጋዊ ሓገዝ';
+        return 'Legal Aid';
+      case ServiceType.counseling:
+        if (langCode == 'am') return 'የስነ-ልቦና ምክር';
+        if (langCode == 'om') return 'Gorsa Sammuu';
+        if (langCode == 'ti') return 'ስነ-ልቦናዊ ምኽሪ';
+        return 'Counseling';
+      case ServiceType.shelter:
+        if (langCode == 'am') return 'ደህንነቱ የተጠበቀ መጠለያ';
+        if (langCode == 'om') return 'Iddoo Nageenyaa';
+        if (langCode == 'ti') return 'ውሑስ መዕቆቢ';
+        return 'Safe Shelter';
+      case ServiceType.police:
+        if (langCode == 'am') return 'ፖሊስ (የሴቶችና ህፃናት ክፍል)';
+        if (langCode == 'om') return 'Poolisii';
+        if (langCode == 'ti') return 'ፖሊስ';
+        return 'Police';
+    }
+  }
+
   static ServiceType fromApi(String value) {
     final v = value.toLowerCase().trim();
     if (v == 'counseling' || v == 'counselling') return ServiceType.counseling;

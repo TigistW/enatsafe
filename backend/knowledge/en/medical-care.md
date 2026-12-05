@@ -12,7 +12,7 @@ updated: 2026-12-04
 
 ## Overview
 Medical care can address injuries or health concerns. You can ask for a private space, explain what you are comfortable sharing, and ask about next steps.
-This is a fictional demo guide for EnatSafe. It is not verified and is not legal, medical, or emergency advice. If you are in immediate danger, contact local emergency services: [EMERGENCY NUMBER].
+This is a fictional demo guide for EnatSafe. It is not verified and is not legal, medical, or emergency advice. If you are in immediate danger, contact local emergency services: 991.
 
 ## What you can do
 - Consider reaching out to a trusted person or a local support service.
@@ -27,4 +27,4 @@ This is a fictional demo guide for EnatSafe. It is not verified and is not legal
 4. Ask a service provider about confidentiality before sharing personal details.
 
 ## When to seek help
-If you feel unsafe or need support, you can contact a nearby service from the directory. For urgent danger, use the emergency option or call [EMERGENCY NUMBER]. This guide cannot assess risk or tell you what decision to make.
+If you feel unsafe or need support, you can contact a nearby service from the directory. For urgent danger, use the emergency option or call 991. This guide cannot assess risk or tell you what decision to make.

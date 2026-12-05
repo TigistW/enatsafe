@@ -108,7 +108,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orCall => 'Or call:';
 
   @override
-  String get emergencyNumberPlaceholder => '[EMERGENCY NUMBER]';
+  String get emergencyNumberPlaceholder => '991';
 
   @override
   String get locationSharedNote =>
@@ -217,15 +217,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get topicSafetyTips => 'Safety Tips';
 
   @override
-  String get takeQuiz => 'Take a Quiz';
-
-  @override
-  String get testKnowledge => 'Test your knowledge';
-
-  @override
-  String get startButton => 'Start';
-
-  @override
   String get allSetTitle => 'You are All Set!';
 
   @override
@@ -243,4 +234,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteThisAndExit => 'Delete this and exit';
+
+  @override
+  String get helpWithMath => 'Help with math?';
+
+  @override
+  String get coreFeaturesTitle => 'Core Resources & Support';
+
+  @override
+  String get coreFeaturesSubtitle =>
+      'Explore confidential guides, nearby care & AI help';
+
+  @override
+  String get rightsPrevention => 'Rights & prevention';
+
+  @override
+  String get clinicsShelters => 'Clinics & shelters';
+
+  @override
+  String get aiCompanion => '24/7 AI companion';
+
+  @override
+  String get protectionPlans => 'Protection plans';
+
+  @override
+  String get sosBannerSubtitle => 'Instant 1-tap live broadcast & GPS alert';
+
+  @override
+  String get checkReferralStatusTitle => 'Check My Referral Status';
+
+  @override
+  String get checkReferralStatusSubtitle =>
+      'Enter your reference code (e.g. K7M-4XQ). Only the status is returned.';
+
+  @override
+  String get checkButton => 'Check';
+
+  @override
+  String get statusLabel => 'Status:';
+
+  @override
+  String get changePinsTitle => 'Change Real & Duress PINs';
+
+  @override
+  String get changePinsSubtitle =>
+      'Auto-locks after 1 min idle · Shake to exit';
+
+  @override
+  String get providerPortalTitle => 'Provider Portal (Clinics & Legal)';
+
+  @override
+  String get providerPortalSubtitle =>
+      'View consented referrals & manage cases';
+
+  @override
+  String get dispatcherTitle => 'Emergency Dispatch Center';
+
+  @override
+  String get dispatcherSubtitle =>
+      'Live SOS alerts, GPS maps & responder dispatch';
+
+  @override
+  String get deleteEverythingTitle => 'Delete Everything & Exit';
+
+  @override
+  String get deleteConfirmTitle => 'Delete everything?';
+
+  @override
+  String get deleteConfirmBody =>
+      'This will wipe your encrypted vault, cached services, and custom PINs, and return to the calculator.';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get updatePinsDialogTitle => 'Update Calculator PINs';
+
+  @override
+  String get pinDefaultsHint =>
+      'Demo defaults: Real PIN 1999 · Duress PIN 0000';
+
+  @override
+  String get newRealPinLabel => 'New Real PIN (digits)';
+
+  @override
+  String get newDuressPinLabel => 'New Duress PIN (digits)';
+
+  @override
+  String get selectLanguageTitle => 'Language / ቋንቋ';
+
+  @override
+  String get fictionalDemoNotice => 'Fictional demo service (not verified)';
+
+  @override
+  String get openNavigation => 'Directions';
+
+  @override
+  String get recommendedServicesHeading =>
+      'Recommended nearby services (fictional demo)';
+
+  @override
+  String get mythsAndFactsTitle => 'Myths vs. Facts';
+
+  @override
+  String get keyPointsTitle => 'Key Things to Know';
+
+  @override
+  String get findServicesForTopic => 'Find Support Services';
+
+  @override
+  String get staffPortalTitle => 'EnatSafe Staff Portal';
+
+  @override
+  String get staffPortalSubtitle =>
+      'Secure provider & emergency response access';
+
+  @override
+  String get staffSignIn => 'Provider & Dispatch Sign-In';
+
+  @override
+  String get usernameLabel => 'Staff Username';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get signInButton => 'Sign In';
+
+  @override
+  String get signOutButton => 'Sign out';
+
+  @override
+  String get quickPresets => 'Quick Demo Presets';
+
+  @override
+  String get tapPresetHint => 'Tap any role below to pre-fill credentials:';
+
+  @override
+  String get referralsTab => 'Service Referrals';
+
+  @override
+  String get dispatchTab => 'Emergency Dispatch';
+
+  @override
+  String get liveSosFeed => 'Live Emergency SOS Feed';
+
+  @override
+  String get callSurvivor => 'Call Survivor';
+
+  @override
+  String get callContact => 'Call Contact';
+
+  @override
+  String get noReferralsMessage => 'No referrals found under this filter';
+
+  @override
+  String get noAlertsMessage => 'No active emergency alerts at this time.';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:enatsafe/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/security/concealment_controller.dart';
@@ -92,7 +93,12 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
     // Check secret PIN only when user typed a clean number and pressed '='
     if (_pendingOperator == null && !rawInput.contains('.')) {
-      if (rawInput == '911' || rawInput == '777') {
+      if (rawInput == '911' || rawInput == '991' || rawInput == '112' || rawInput == '999') {
+        setState(_resetAll);
+        context.push('/sos');
+        return;
+      }
+      if (rawInput == '777' || rawInput == '888') {
         setState(_resetAll);
         context.push('/staff');
         return;
@@ -172,6 +178,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final exitNonce = ref.watch(concealmentProvider.select((s) => s.exitNonce));
     if (exitNonce != _lastExitNonce) {
       _lastExitNonce = exitNonce;
@@ -186,9 +193,62 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       backgroundColor: EnatColors.calcBg,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
           child: Column(
             children: [
+              // Top utility bar with readily available Emergency SOS trigger
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'DEG',
+                      style: TextStyle(
+                        color: EnatColors.calcMutedText.withOpacity(0.5),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    InkWell(
+                      key: const Key('calc_sos_button'),
+                      onTap: () => context.push('/sos'),
+                      borderRadius: BorderRadius.circular(18),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: EnatColors.calcButtonDark.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: EnatColors.calcMutedText.withOpacity(0.35),
+                            width: 1.0,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.help_outline_rounded,
+                              color: EnatColors.calcMutedText,
+                              size: 14,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              l10n.helpWithMath,
+                              style: const TextStyle(
+                                color: EnatColors.calcMutedText,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
               // Display area
               Expanded(
                 flex: 3,

@@ -9,9 +9,9 @@ class EnatSafeApiClient {
       : _dio = Dio(
           BaseOptions(
             baseUrl: baseUrl ?? _defaultBaseUrl(),
-            connectTimeout: const Duration(seconds: 6),
-            receiveTimeout: const Duration(seconds: 20),
-            sendTimeout: const Duration(seconds: 10),
+            connectTimeout: const Duration(seconds: 25),
+            receiveTimeout: const Duration(seconds: 40),
+            sendTimeout: const Duration(seconds: 20),
             headers: const {'Content-Type': 'application/json'},
           ),
         );

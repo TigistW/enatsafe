@@ -363,6 +363,7 @@ class _ChatBubbleItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (message.isUser) {
       return Align(
         alignment: Alignment.centerRight,
@@ -420,7 +421,7 @@ class _ChatBubbleItem extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: EnatPillButton(
-              label: 'Emergency SOS · [EMERGENCY NUMBER]',
+              label: 'Emergency SOS · 991',
               leadingIcon: Icons.warning_amber_rounded,
               color: EnatColors.sosButtonRed,
               height: 48,
@@ -432,7 +433,7 @@ class _ChatBubbleItem extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 2, right: 8, bottom: 6),
             child: Text(
-              'Recommended nearby services (fictional demo)',
+              l10n.recommendedServicesHeading,
               style: EnatTheme.bodyStyle(size: 13.5, weight: FontWeight.w700, color: EnatColors.deepPlum),
             ),
           ),
@@ -464,7 +465,9 @@ class _RecommendedServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isAm = Localizations.localeOf(context).languageCode == 'am';
+    final l10n = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final isAm = lang == 'am';
     final name = (isAm && service.nameAm.isNotEmpty) ? service.nameAm : service.name;
     final dist = service.distanceKm != null ? '${service.distanceKm!.toStringAsFixed(1)} km' : null;
     return Container(
@@ -480,7 +483,7 @@ class _RecommendedServiceCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(color: EnatColors.softLavender, borderRadius: BorderRadius.circular(10)),
-            child: Text(service.type.displayLabel, style: EnatTheme.bodyStyle(size: 11, weight: FontWeight.w700, color: EnatColors.primaryPurple)),
+            child: Text(service.type.localizedLabel(lang), style: EnatTheme.bodyStyle(size: 11, weight: FontWeight.w700, color: EnatColors.primaryPurple)),
           ),
           const Spacer(),
           if (dist != null)
@@ -491,7 +494,7 @@ class _RecommendedServiceCard extends StatelessWidget {
         const SizedBox(height: 4),
         Text('${service.phone} · ${service.hours}', style: EnatTheme.bodyStyle(size: 12.5, color: EnatColors.mutedText, height: 1.35)),
         const SizedBox(height: 6),
-        Text('Fictional demo service (not verified)', style: EnatTheme.bodyStyle(size: 11.5, color: EnatColors.mutedText)),
+        Text(l10n.fictionalDemoNotice, style: EnatTheme.bodyStyle(size: 11.5, color: EnatColors.mutedText)),
       ]),
     );
   }
