@@ -21,13 +21,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getStarted => 'Get Started';
 
   @override
-  String get langAmharic => 'Amharic';
+  String get langAmharic => 'አማርኛ';
 
   @override
-  String get langOromo => 'Oromo';
+  String get langOromo => 'Afaan Oromoo';
 
   @override
-  String get langTigrinya => 'Tigrinya';
+  String get langTigrinya => 'ትግርኛ';
 
   @override
   String get langEnglish => 'English';

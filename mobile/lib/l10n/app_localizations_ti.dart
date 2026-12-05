@@ -24,7 +24,7 @@ class AppLocalizationsTi extends AppLocalizations {
   String get langAmharic => 'አማርኛ';
 
   @override
-  String get langOromo => 'Oromo';
+  String get langOromo => 'Afaan Oromoo';
 
   @override
   String get langTigrinya => 'ትግርኛ';

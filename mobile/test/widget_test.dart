@@ -149,4 +149,39 @@ void main() {
     // Verify Emergency SOS screen opens immediately
     expect(find.text('Emergency SOS'), findsWidgets);
   });
+
+  testWidgets('Language switching updates UI across the four languages', (tester) async {
+    await tester.pumpWidget(_buildTestApp());
+    await tester.pumpAndSettle();
+
+    // Unlock
+    await _tapButtons(tester, ['1', '9', '9', '9', '=']);
+    await tester.pumpAndSettle();
+
+    // Verify Welcome screen has the 4 language chips
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('አማርኛ'), findsOneWidget);
+    expect(find.text('Afaan Oromoo'), findsOneWidget);
+    expect(find.text('ትግርኛ'), findsOneWidget);
+
+    // Switch to Amharic
+    await tester.tap(find.text('አማርኛ'));
+    await tester.pumpAndSettle();
+    expect(find.text('ይጀምሩ'), findsOneWidget);
+
+    // Switch to Afaan Oromoo
+    await tester.tap(find.text('Afaan Oromoo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Jalqabi'), findsOneWidget);
+
+    // Switch to Tigrinya
+    await tester.tap(find.text('ትግርኛ'));
+    await tester.pumpAndSettle();
+    expect(find.text('ጀምሪ'), findsOneWidget);
+
+    // Switch back to English
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Get Started'), findsOneWidget);
+  });
 }

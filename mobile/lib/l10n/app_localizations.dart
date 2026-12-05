@@ -129,19 +129,19 @@ abstract class AppLocalizations {
   /// No description provided for @langAmharic.
   ///
   /// In en, this message translates to:
-  /// **'Amharic'**
+  /// **'አማርኛ'**
   String get langAmharic;
 
   /// No description provided for @langOromo.
   ///
   /// In en, this message translates to:
-  /// **'Oromo'**
+  /// **'Afaan Oromoo'**
   String get langOromo;
 
   /// No description provided for @langTigrinya.
   ///
   /// In en, this message translates to:
-  /// **'Tigrinya'**
+  /// **'ትግርኛ'**
   String get langTigrinya;
 
   /// No description provided for @langEnglish.
