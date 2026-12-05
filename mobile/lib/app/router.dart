@@ -6,8 +6,7 @@ import '../features/chat/enatbot_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/learn/learn_prevent_screen.dart';
 import '../features/more/more_screen.dart';
-import '../features/dispatch/dispatch_screen.dart';
-import '../features/provider/provider_portal_screen.dart';
+import '../features/staff/staff_portal_screen.dart';
 import '../features/report/all_set_screen.dart';
 import '../features/report/report_gbv_screen.dart';
 import '../features/services/support_services_screen.dart';
@@ -21,8 +20,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: '/calculator',
     redirect: (context, state) {
       final path = state.uri.path;
-      // Calculator and Provider Web Portal are accessible without survivor PIN.
-      if (path == '/calculator' || path == '/provider') {
+      // Calculator and Staff/Provider/Dispatch portals are accessible without survivor PIN.
+      if (path == '/calculator' ||
+          path == '/provider' ||
+          path == '/dispatch' ||
+          path == '/staff') {
         return null;
       }
       final unlocked = ref.read(concealmentProvider).isUnlocked;
@@ -81,12 +83,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const MoreScreen(),
       ),
       GoRoute(
+        path: '/staff',
+        builder: (_, state) => StaffPortalScreen(
+          initialTab: state.uri.queryParameters['tab'],
+        ),
+      ),
+      GoRoute(
         path: '/provider',
-        builder: (_, __) => const ProviderPortalScreen(),
+        builder: (_, __) => const StaffPortalScreen(initialTab: 'provider'),
       ),
       GoRoute(
         path: '/dispatch',
-        builder: (_, __) => const DispatchScreen(),
+        builder: (_, __) => const StaffPortalScreen(initialTab: 'dispatch'),
       ),
     ],
   );

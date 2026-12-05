@@ -50,7 +50,8 @@ def seed(db: Session):
         db.flush()
         external_to_id[s["id"]] = obj.id
 
-    for p in demo.get("providers", []):
+    providers_data = load_json("providers.json") or demo.get("providers", [])
+    for p in providers_data:
         existing = db.query(Provider).filter(Provider.username == p["username"]).first()
         if existing:
             continue
@@ -61,8 +62,8 @@ def seed(db: Session):
                 password_hash=hash_password(p["password"]),
                 service_id=service_id,
                 role=p.get("role", "provider"),
-                is_active=True,
-                is_demo=True,
+                is_active=p.get("is_active", True),
+                is_demo=p.get("is_demo", True),
             )
         )
 

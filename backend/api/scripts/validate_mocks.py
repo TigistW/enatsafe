@@ -176,6 +176,28 @@ def validate_demo(service_ids):
                 fail(f"unexpected referral field {key}")
 
 
+def validate_providers(service_ids):
+    path = MOCK / "providers.json"
+    if not path.exists():
+        return
+    data = load_json(path)
+    if not isinstance(data, list) or len(data) < 5:
+        fail("providers.json must be a list with >= 5 providers")
+    usernames = set()
+    for p in data:
+        for k in ["username", "password", "role"]:
+            if k not in p:
+                fail(f"provider missing {k} in providers.json")
+        if p["username"] in usernames:
+            fail(f"duplicate username '{p['username']}' in providers.json")
+        usernames.add(p["username"])
+        if p["role"] not in {"provider", "dispatcher", "admin"}:
+            fail(f"invalid role '{p['role']}' for provider {p['username']}")
+        sid = p.get("service_external_id")
+        if sid is not None and sid not in service_ids:
+            fail(f"provider {p['username']} references unknown service {sid}")
+
+
 def main():
     service_ids = validate_services()
     validate_knowledge()
@@ -183,6 +205,7 @@ def main():
     validate_test_questions()
     validate_quiz()
     validate_demo(service_ids)
+    validate_providers(service_ids)
     print("Mock data validation passed.")
 
 

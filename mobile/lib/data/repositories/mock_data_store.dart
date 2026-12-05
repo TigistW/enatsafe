@@ -258,5 +258,48 @@ class MockDataStore {
       },
     ),
   ];
+
+  static List<DispatchAlertItem> initialDispatchAlerts = [
+    DispatchAlertItem(
+      id: 1,
+      code: 'A-78K2M1',
+      lat: 9.0108,
+      lng: 38.7613,
+      accuracyM: 12.0,
+      status: 'received',
+      createdAt: DateTime.now().subtract(const Duration(minutes: 4)),
+      updatedAt: DateTime.now().subtract(const Duration(minutes: 4)),
+      contact: const {
+        'nickname': 'Confidential Caller',
+        'phone': '+251911000011',
+      },
+    ),
+    DispatchAlertItem(
+      id: 2,
+      code: 'A-49X90B',
+      lat: 9.0305,
+      lng: 38.7492,
+      accuracyM: 8.5,
+      status: 'acknowledged',
+      createdAt: DateTime.now().subtract(const Duration(minutes: 18)),
+      updatedAt: DateTime.now().subtract(const Duration(minutes: 10)),
+      contact: const {
+        'nickname': 'Almaz',
+      },
+    ),
+    DispatchAlertItem(
+      id: 3,
+      code: 'A-21W55C',
+      lat: 8.9945,
+      lng: 38.7890,
+      accuracyM: 15.0,
+      status: 'dispatched',
+      createdAt: DateTime.now().subtract(const Duration(minutes: 45)),
+      updatedAt: DateTime.now().subtract(const Duration(minutes: 25)),
+      contact: const {
+        'phone': '+251922000022',
+      },
+    ),
+  ];
 }
 

@@ -10,39 +10,41 @@ from app.core.config import settings
 # Password hashing: prefer bcrypt if available, else PBKDF2-HMAC (demo-safe fallback).
 try:
     import bcrypt  # type: ignore
-
-    def hash_password(password: str) -> str:
-        return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
-
-    def verify_password(password: str, hashed: str) -> bool:
-        try:
-            return bcrypt.checkpw(password.encode(), hashed.encode())
-        except Exception:
-            return False
 except Exception:
-    def hash_password(password: str) -> str:
-        salt = secrets.token_hex(16)
-        dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 200_000)
-        return f"pbkdf2${salt}${dk.hex()}"
+    bcrypt = None
 
-    def verify_password(password: str, hashed: str) -> bool:
-        try:
+
+def hash_password(password: str) -> str:
+    if bcrypt is not None:
+        return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
+    salt = secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 200_000)
+    return f"pbkdf2${salt}${dk.hex()}"
+
+
+def verify_password(password: str, hashed: str) -> bool:
+    try:
+        if hashed.startswith("pbkdf2$"):
             scheme, salt, hexd = hashed.split("$", 2)
             if scheme != "pbkdf2":
                 return False
             dk = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 200_000)
             return hmac.compare_digest(dk.hex(), hexd)
-        except Exception:
-            return False
+        if bcrypt is not None:
+            return bcrypt.checkpw(password.encode(), hashed.encode())
+        return False
+    except Exception:
+        return False
 
 
-# JWT: prefer PyJWT.
+# JWT: prefer PyJWT or python-jose
 try:
     import jwt as pyjwt  # PyJWT
-    _JWTError = Exception
-except Exception:  # pragma: no cover
-    pyjwt = None
-    _JWTError = Exception
+except Exception:
+    try:
+        from jose import jwt as pyjwt  # python-jose
+    except Exception:
+        pyjwt = None
 
 
 def create_access_token(subject: str, role: str, service_id: int | None = None) -> str:

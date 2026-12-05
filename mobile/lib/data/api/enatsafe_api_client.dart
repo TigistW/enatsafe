@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 
 /// Dio API client with short timeouts and zero request/response logging.
@@ -20,9 +18,8 @@ class EnatSafeApiClient {
 
   static String _defaultBaseUrl() {
     const fromEnv = String.fromEnvironment('API_BASE_URL');
-    if (fromEnv.isNotEmpty) return fromEnv;
-    if (Platform.isAndroid) return 'http://10.0.2.2:8000';
-    return 'http://localhost:8000';
+    if (fromEnv.isNotEmpty) return fromEnv.replaceAll(RegExp(r'/+$'), '');
+    return 'https://enatsafe.onrender.com';
   }
 
   Future<bool> checkHealth() async {
@@ -160,7 +157,7 @@ class EnatSafeApiClient {
     await _dio.post('/alerts/$code/cancel');
   }
 
-  Future<String> providerLogin({
+  Future<Map<String, dynamic>> staffLogin({
     required String username,
     required String password,
   }) async {
@@ -168,7 +165,14 @@ class EnatSafeApiClient {
       '/provider/login',
       data: {'username': username, 'password': password},
     );
-    final map = res.data as Map;
+    return Map<String, dynamic>.from(res.data as Map);
+  }
+
+  Future<String> providerLogin({
+    required String username,
+    required String password,
+  }) async {
+    final map = await staffLogin(username: username, password: password);
     return (map['access_token'] ?? '').toString();
   }
 

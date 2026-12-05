@@ -29,6 +29,8 @@ class EnatSafeRepository {
   };
   final List<ProviderReferralItem> _localProviderReferrals =
       List.of(MockDataStore.initialProviderReferrals);
+  final List<DispatchAlertItem> _localDispatchAlerts =
+      List.of(MockDataStore.initialDispatchAlerts);
 
   EnatSafeRepository({
     required EnatSafeApiClient api,
@@ -191,17 +193,45 @@ class EnatSafeRepository {
     required String username,
     required String password,
   }) async {
+    final session = await loginStaff(username: username, password: password);
+    return session?.token;
+  }
+
+  Future<StaffAuthSession?> loginStaff({
+    required String username,
+    required String password,
+  }) async {
     try {
-      final token = await _api.providerLogin(
+      final map = await _api.staffLogin(
         username: username,
         password: password,
       );
-      if (token.isNotEmpty) return token;
+      final token = (map['access_token'] ?? '').toString();
+      if (token.isNotEmpty) {
+        return StaffAuthSession(
+          token: token,
+          username: username,
+          role: (map['role'] ?? 'provider').toString(),
+          serviceId: (map['service_id'] as num?)?.toInt(),
+        );
+      }
     } catch (_) {
       // Demo fallback
     }
     if (username.trim().isNotEmpty && password.trim().isNotEmpty) {
-      return 'demo-provider-jwt';
+      String role = 'provider';
+      final lower = username.toLowerCase();
+      if (lower.contains('dispatch')) {
+        role = 'dispatcher';
+      } else if (lower.contains('admin')) {
+        role = 'admin';
+      }
+      return StaffAuthSession(
+        token: 'demo-staff-jwt-$username',
+        username: username,
+        role: role,
+        serviceId: 1,
+      );
     }
     return null;
   }
@@ -238,6 +268,42 @@ class EnatSafeRepository {
       final item = _localProviderReferrals[idx];
       _localProviderReferrals[idx] = item.copyWith(status: status);
       _localReferralStatuses[item.codeHashPreview] = status;
+    }
+  }
+
+  Future<List<DispatchAlertItem>> fetchDispatchAlerts(String token) async {
+    try {
+      final raw = await _api.getDispatchAlerts(token);
+      if (raw.isNotEmpty) {
+        return raw.map(DispatchAlertItem.fromJson).toList();
+      }
+    } catch (_) {
+      // Demo fallback
+    }
+    return List.of(_localDispatchAlerts);
+  }
+
+  Future<void> updateDispatchAlertStatus({
+    required String token,
+    required int id,
+    required String status,
+  }) async {
+    try {
+      await _api.updateDispatchAlertStatus(
+        token: token,
+        id: id,
+        status: status,
+      );
+    } catch (_) {
+      // Demo fallback
+    }
+    final idx = _localDispatchAlerts.indexWhere((a) => a.id == id);
+    if (idx != -1) {
+      final item = _localDispatchAlerts[idx];
+      _localDispatchAlerts[idx] = item.copyWith(
+        status: status,
+        updatedAt: DateTime.now(),
+      );
     }
   }
 

@@ -266,6 +266,25 @@ def main():
     write_json(MOCK / "quiz.json", quiz)
 
     # M5 demo accounts and referrals
+    providers_data = [
+        {"username": "provider_health", "password": "demo-health-123", "role": "provider", "service_external_id": "svc-health-01", "is_active": True, "is_demo": True},
+        {"username": "provider_sunrise", "password": "demo-sunrise-123", "role": "provider", "service_external_id": "svc-health-02", "is_active": True, "is_demo": True},
+        {"username": "provider_sheger", "password": "demo-sheger-123", "role": "provider", "service_external_id": "svc-health-03", "is_active": True, "is_demo": True},
+        {"username": "provider_lakeside", "password": "demo-lakeside-123", "role": "provider", "service_external_id": "svc-health-04", "is_active": True, "is_demo": True},
+        {"username": "provider_legal", "password": "demo-legal-123", "role": "provider", "service_external_id": "svc-legal-01", "is_active": True, "is_demo": True},
+        {"username": "provider_hope", "password": "demo-hope-123", "role": "provider", "service_external_id": "svc-legal-02", "is_active": True, "is_demo": True},
+        {"username": "provider_counselling", "password": "demo-counselling-123", "role": "provider", "service_external_id": "svc-counselling-01", "is_active": True, "is_demo": True},
+        {"username": "provider_dawn", "password": "demo-dawn-123", "role": "provider", "service_external_id": "svc-counselling-02", "is_active": True, "is_demo": True},
+        {"username": "provider_compass", "password": "demo-compass-123", "role": "provider", "service_external_id": "svc-counselling-03", "is_active": True, "is_demo": True},
+        {"username": "provider_shelter", "password": "demo-shelter-123", "role": "provider", "service_external_id": "svc-shelter-01", "is_active": True, "is_demo": True},
+        {"username": "provider_kindheart", "password": "demo-kindheart-123", "role": "provider", "service_external_id": "svc-shelter-02", "is_active": True, "is_demo": True},
+        {"username": "provider_police", "password": "demo-police-123", "role": "provider", "service_external_id": "svc-police-01", "is_active": True, "is_demo": True},
+        {"username": "dispatcher_demo", "password": "demo-dispatch-123", "role": "dispatcher", "service_external_id": None, "is_active": True, "is_demo": True},
+        {"username": "dispatcher_central", "password": "demo-central-123", "role": "dispatcher", "service_external_id": None, "is_active": True, "is_demo": True},
+        {"username": "admin_enatsafe", "password": "demo-admin-123", "role": "admin", "service_external_id": None, "is_active": True, "is_demo": True},
+    ]
+    write_json(MOCK / "providers.json", providers_data)
+
     demo = {
         "is_fictional": True,
         "providers": [

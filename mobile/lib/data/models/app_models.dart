@@ -314,3 +314,78 @@ class QuizQuestionModel {
     required this.linkToServiceType,
   });
 }
+
+class StaffAuthSession {
+  final String token;
+  final String username;
+  final String role; // 'provider' | 'dispatcher' | 'admin'
+  final int? serviceId;
+  final String? serviceName;
+
+  const StaffAuthSession({
+    required this.token,
+    required this.username,
+    required this.role,
+    this.serviceId,
+    this.serviceName,
+  });
+
+  bool get isDispatcher => role == 'dispatcher' || role == 'admin';
+  bool get isProvider => role == 'provider' || role == 'admin';
+  bool get isAdmin => role == 'admin';
+}
+
+class DispatchAlertItem {
+  final int id;
+  final String code;
+  final double? lat;
+  final double? lng;
+  final double? accuracyM;
+  final String status; // 'received' | 'acknowledged' | 'dispatched' | 'closed' | 'cancelled'
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final Map<String, dynamic>? contact;
+
+  const DispatchAlertItem({
+    required this.id,
+    required this.code,
+    this.lat,
+    this.lng,
+    this.accuracyM,
+    required this.status,
+    required this.createdAt,
+    required this.updatedAt,
+    this.contact,
+  });
+
+  DispatchAlertItem copyWith({
+    String? status,
+    DateTime? updatedAt,
+  }) {
+    return DispatchAlertItem(
+      id: id,
+      code: code,
+      lat: lat,
+      lng: lng,
+      accuracyM: accuracyM,
+      status: status ?? this.status,
+      createdAt: createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      contact: contact,
+    );
+  }
+
+  factory DispatchAlertItem.fromJson(Map<String, dynamic> json) {
+    return DispatchAlertItem(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      code: (json['code'] ?? '').toString(),
+      lat: (json['lat'] as num?)?.toDouble(),
+      lng: (json['lng'] as num?)?.toDouble(),
+      accuracyM: (json['accuracy_m'] as num?)?.toDouble(),
+      status: (json['status'] ?? 'received').toString(),
+      createdAt: DateTime.tryParse((json['created_at'] ?? '').toString()) ?? DateTime.now(),
+      updatedAt: DateTime.tryParse((json['updated_at'] ?? '').toString()) ?? DateTime.now(),
+      contact: json['contact'] is Map ? Map<String, dynamic>.from(json['contact'] as Map) : null,
+    );
+  }
+}
